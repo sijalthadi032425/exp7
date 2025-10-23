@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calorie Tracker App (React JS)</title>
+    <!-- React and Babel CDN -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+      }
+
+      .container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: #007bff;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      .result {
+        margin-top: 20px;
+        font-size: 16px;
+      }
+
+      .green {
+        color: green;
+        font-weight: bold;
+      }
+
+      .red {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function CalorieTracker() {
+        const [name, setName] = useState("");
+        const [goal, setGoal] = useState("");
+        const [breakfast, setBreakfast] = useState("");
+        const [lunch, setLunch] = useState("");
+        const [dinner, setDinner] = useState("");
+        const [snacks, setSnacks] = useState("");
+        const [total, setTotal] = useState(null);
+        const [remaining, setRemaining] = useState(null);
+
+        const handleCalculate = () => {
+          if (!name || !goal || !breakfast || !lunch || !dinner || !snacks) {
+            alert("Please fill in all fields!");
+            return;
+          }
+
+          const goalVal = parseFloat(goal);
+          const b = parseFloat(breakfast);
+          const l = parseFloat(lunch);
+          const d = parseFloat(dinner);
+          const s = parseFloat(snacks);
+
+          if ([goalVal, b, l, d, s].some((val) => val < 0)) {
+            alert("Calories must be positive numbers!");
+            return;
+          }
+
+          const totalConsumed = b + l + d + s;
+          const remainingCalories = goalVal - totalConsumed;
+
+          setTotal(totalConsumed);
+          setRemaining(remainingCalories);
+        };
+
+        return (
+          <div className="container">
+            <h2>🍎 Calorie Tracker App</h2>
+
+            <label>Name:</label>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
+            />
+
+            <label>Daily Calorie Goal:</label>
+            <input
+              type="number"
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+              placeholder="e.g. 2000"
+            />
+
+            <label>Breakfast Calories:</label>
+            <input
+              type="number"
+              value={breakfast}
+              onChange={(e) => setBreakfast(e.target.value)}
+            />
+
+            <label>Lunch Calories:</label>
+            <input
+              type="number"
+              value={lunch}
+              onChange={(e) => setLunch(e.target.value)}
+            />
+
+            <label>Dinner Calories:</label>
+            <input
+              type="number"
+              value={dinner}
+              onChange={(e) => setDinner(e.target.value)}
+            />
+
+            <label>Snacks Calories:</label>
+            <input
+              type="number"
+              value={snacks}
+              onChange={(e) => setSnacks(e.target.value)}
+            />
+
+            <button onClick={handleCalculate}>Calculate Calories</button>
+
+            {total !== null && (
+              <div className="result">
+                <p><b>Name:</b> {name}</p>
+                <p><b>Daily Calorie Goal:</b> {goal}</p>
+                <p><b>Total Calories Consumed:</b> {total}</p>
+                <p>
+                  <b>Remaining Calories:</b>{" "}
+                  <span className={remaining < 0 ? "red" : "green"}>
+                    {remaining} (
+                    {remaining < 0
+                      ? "You exceeded your daily calorie goal!"
+                      : "You are within your daily goal!"}
+                    )
+                  </span>
+                </p>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<CalorieTracker />);
+    </script>
+  </body>
+</html>
